@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import mandirImg from "@assets/Screenshot_2026-05-11_192811_1778508038367.png";
 import almiraImg from "@assets/Screenshot_2026-05-11_192849_1778508050661.png";
 import bookshelfImg from "@assets/Screenshot_2026-05-11_193004_1778508061942.png";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter";
+import BlogPage from "@/pages/blog";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -136,6 +137,7 @@ function WoodKartApp() {
           </div>
 
           <div className="flex items-center gap-2">
+            <Link href="/blog" className="hidden md:flex items-center text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-1.5 rounded-md hover:bg-primary/10" data-testid="btn-blog-nav">Blog</Link>
             <Button variant="ghost" size="sm" className="hidden md:flex text-foreground/80 hover:text-primary hover:bg-primary/10 transition-colors" onClick={() => handleToast("Seller registration coming soon!")} data-testid="btn-seller">Become Seller</Button>
             
             <DropdownMenu>
@@ -591,6 +593,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={WoodKartApp} />
+      <Route path="/blog" component={BlogPage} />
       <Route path="*" component={WoodKartApp} />
     </Switch>
   );
