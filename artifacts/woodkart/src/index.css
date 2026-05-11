@@ -138,3 +138,52 @@ html {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Blog article rich content typography */
+.blog-prose p {
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+  color: #44403c;
+  font-size: 1.0625rem;
+}
+.blog-prose h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1c1009;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+  border-left: 4px solid hsl(var(--primary));
+  padding-left: 0.9rem;
+}
+.blog-prose h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #292524;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.blog-prose strong {
+  color: #292524;
+  font-weight: 650;
+}
+.blog-prose ul {
+  list-style: disc;
+  padding-left: 1.6rem;
+  margin-bottom: 1.25rem;
+  color: #57534e;
+  line-height: 1.85;
+}
+.blog-prose ul li {
+  margin-bottom: 0.4rem;
+}
+.blog-prose a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-prose .meta-seo {
+  display: none !important;
+}

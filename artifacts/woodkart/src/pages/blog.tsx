@@ -64,45 +64,29 @@ function BlogDetail({ blog, onBack }: { blog: Blog; onBack: () => void }) {
             </p>
           </header>
 
-          <section className="prose prose-stone max-w-none text-stone-700">
-            <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">Introduction</h2>
-            <p className="leading-relaxed mb-4">
-              At WoodKart, we believe that the right wooden furniture does more than furnish a room — it tells a story of craftsmanship, heritage, and timeless beauty. Whether you are setting up a new home or refreshing an existing space, understanding the nuances of wood, design, and care is essential to making the best decisions.
-            </p>
-            <p className="leading-relaxed mb-6">
-              In this article, our team of furniture experts and interior designers share deep insights drawn from over 25 years of experience in premium wooden furniture — from the forests where our timber is sourced to the workshops where each piece is crafted by hand.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">What Makes Wood the Best Material?</h2>
-            <p className="leading-relaxed mb-4">
-              Wood has been the material of choice for furniture across civilizations for thousands of years — and for good reason. Unlike synthetic materials, solid wood offers unmatched structural integrity, natural beauty, and the ability to be repaired and refinished over decades.
-            </p>
-            <h3 className="font-serif text-xl font-semibold text-stone-700 mt-5 mb-2">Durability &amp; Longevity</h3>
-            <p className="leading-relaxed mb-4">
-              Premium hardwoods like teak, sheesham, and mango wood can last 50–100 years with proper care. Their dense grain structure resists warping, cracking, and termite damage — making them ideal for the Indian climate.
-            </p>
-            <h3 className="font-serif text-xl font-semibold text-stone-700 mt-5 mb-2">Aesthetic Versatility</h3>
-            <p className="leading-relaxed mb-4">
-              From rustic farmhouse tables to sleek contemporary beds, wood adapts to every design language. Each grain pattern is unique — meaning no two WoodKart pieces are ever exactly alike.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">Expert Tips &amp; Recommendations</h2>
-            <ul className="list-disc pl-6 space-y-2 mb-6 text-stone-600">
-              <li>Choose solid wood over engineered wood for high-use items like beds and dining tables.</li>
-              <li>Apply beeswax or natural oil polish every 3–6 months to maintain the wood's luster.</li>
-              <li>Keep wooden furniture away from direct sunlight and air conditioner vents to prevent drying.</li>
-              <li>Use coasters and placemats to protect surfaces from heat and moisture.</li>
-              <li>For deep scratches, a walnut rubbed over the scratch can naturally blend the colour.</li>
-            </ul>
-
-            <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">WoodKart's Promise</h2>
-            <p className="leading-relaxed mb-4">
-              Every product at WoodKart is crafted by certified master artisans using sustainably sourced wood. We conduct quality checks at every stage — from raw material selection to final polish — ensuring you receive only the finest pieces for your home.
-            </p>
-            <p className="leading-relaxed mb-6">
-              Our dedicated after-sales team provides care guidance, warranty support, and repair services so your investment is protected for years to come.
-            </p>
-          </section>
+          {blog.content ? (
+            <section
+              className="blog-prose text-stone-700 mt-6"
+              dangerouslySetInnerHTML={{ __html: blog.content }}
+            />
+          ) : (
+            <section className="text-stone-700">
+              <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">Introduction</h2>
+              <p className="leading-relaxed mb-4">
+                At WoodKart, we believe that the right wooden furniture does more than furnish a room — it tells a story of craftsmanship, heritage, and timeless beauty. Whether you are setting up a new home or refreshing an existing space, understanding the nuances of wood, design, and care is essential to making the best decisions.
+              </p>
+              <h2 className="font-serif text-2xl font-bold text-stone-800 mt-8 mb-3">WoodKart's Promise</h2>
+              <p className="leading-relaxed mb-4">
+                Every product at WoodKart is crafted by certified master artisans using sustainably sourced wood. We conduct quality checks at every stage — from raw material selection to final polish — ensuring you receive only the finest pieces for your home.
+              </p>
+              <ul className="list-disc pl-6 space-y-2 mb-6 text-stone-600">
+                <li>Choose solid wood over engineered wood for high-use items like beds and dining tables.</li>
+                <li>Apply beeswax or natural oil polish every 3–6 months to maintain the wood's luster.</li>
+                <li>Keep wooden furniture away from direct sunlight and air conditioner vents.</li>
+                <li>Use coasters and placemats to protect surfaces from heat and moisture.</li>
+              </ul>
+            </section>
+          )}
 
           <div className="mt-10 pt-8 border-t border-stone-200">
             <h3 className="font-serif text-lg font-bold text-stone-700 mb-4 flex items-center gap-2">
