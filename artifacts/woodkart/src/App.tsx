@@ -1,4 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
+import mandirImg from "@assets/Screenshot_2026-05-11_192811_1778508038367.png";
+import almiraImg from "@assets/Screenshot_2026-05-11_192849_1778508050661.png";
+import bookshelfImg from "@assets/Screenshot_2026-05-11_193004_1778508061942.png";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -21,12 +24,12 @@ const queryClient = new QueryClient();
 const CATEGORIES = ["Wooden Mandir", "Sofa", "Bed", "Dining Table", "Chair", "Almirah", "Bookshelf", "Wooden Decor"];
 
 const PRODUCTS = [
-  { id: 1, name: "Wooden Mandir", desc: "Sacred teak wood temple for home puja", price: 12499, category: "Wooden Mandir", rating: 4.8, icon: Home, image: "https://images.unsplash.com/photo-1612965607446-25e1332775ae?w=500&h=360&fit=crop&auto=format" },
+  { id: 1, name: "Wooden Mandir", desc: "Sacred teak wood temple for home puja", price: 12499, category: "Wooden Mandir", rating: 4.8, icon: Home, image: mandirImg },
   { id: 2, name: "Luxury Sofa", desc: "3-seater sheesham wood frame with velvet cushions", price: 45999, category: "Sofa", rating: 4.9, icon: Armchair, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=360&fit=crop&auto=format" },
   { id: 3, name: "King Size Bed", desc: "Solid mango wood with storage drawers", price: 38500, category: "Bed", rating: 4.7, icon: BedDouble, image: "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=500&h=360&fit=crop&auto=format" },
   { id: 4, name: "Dining Table", desc: "6-seater rosewood dining table with chairs", price: 52000, category: "Dining Table", rating: 4.6, icon: Trees, image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=500&h=360&fit=crop&auto=format" },
-  { id: 5, name: "Wooden Almirah", desc: "4-door sheesham almirah with mirror", price: 28750, category: "Almirah", rating: 4.5, icon: Container, image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=500&h=360&fit=crop&auto=format" },
-  { id: 6, name: "Bookshelf", desc: "5-tier walnut wood open bookshelf", price: 9999, category: "Bookshelf", rating: 4.4, icon: Trees, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=360&fit=crop&auto=format" },
+  { id: 5, name: "Wooden Almirah", desc: "4-door sheesham almirah with mirror", price: 28750, category: "Almirah", rating: 4.5, icon: Container, image: almiraImg },
+  { id: 6, name: "Bookshelf", desc: "5-tier walnut wood open bookshelf", price: 9999, category: "Bookshelf", rating: 4.4, icon: Trees, image: bookshelfImg },
   { id: 7, name: "Wooden Chair", desc: "Handcarved teak accent chair with cushion", price: 7499, category: "Chair", rating: 4.6, icon: Armchair, image: "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=500&h=360&fit=crop&auto=format" },
   { id: 8, name: "Luxury Decor Shelf", desc: "Floating walnut display shelf with LED groove", price: 6299, category: "Wooden Decor", rating: 4.8, icon: Container, image: "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=500&h=360&fit=crop&auto=format" },
 ];
