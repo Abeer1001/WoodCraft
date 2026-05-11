@@ -50,25 +50,25 @@
 }
 
 :root {
-  --background: 15 20% 8%;
-  --foreground: 36 70% 87%;
-  --card: 15 18% 13%;
-  --card-foreground: 36 70% 87%;
-  --popover: 15 18% 13%;
-  --popover-foreground: 36 70% 87%;
-  --primary: 40 55% 55%;
-  --primary-foreground: 15 20% 8%;
-  --secondary: 20 30% 20%;
-  --secondary-foreground: 36 70% 87%;
-  --muted: 20 30% 20%;
-  --muted-foreground: 35 20% 55%;
-  --accent: 40 55% 55%;
-  --accent-foreground: 15 20% 8%;
+  --background: 36 60% 97%;
+  --foreground: 22 65% 14%;
+  --card: 36 50% 99%;
+  --card-foreground: 22 65% 14%;
+  --popover: 36 50% 99%;
+  --popover-foreground: 22 65% 14%;
+  --primary: 38 72% 40%;
+  --primary-foreground: 36 60% 97%;
+  --secondary: 35 30% 90%;
+  --secondary-foreground: 22 65% 14%;
+  --muted: 35 25% 93%;
+  --muted-foreground: 30 25% 42%;
+  --accent: 38 72% 40%;
+  --accent-foreground: 36 60% 97%;
   --destructive: 0 65% 45%;
-  --destructive-foreground: 36 70% 87%;
-  --border: 35 25% 25%;
-  --input: 35 25% 25%;
-  --ring: 40 55% 55%;
+  --destructive-foreground: 36 60% 97%;
+  --border: 35 28% 83%;
+  --input: 35 28% 83%;
+  --ring: 38 72% 40%;
   
   --radius: 0.5rem;
   --app-font-sans: 'Inter', sans-serif;
@@ -76,7 +76,6 @@
   
   --opaque-button-border-intensity: 0;
   
-  /* Fallbacks */
   --primary-border: hsl(var(--primary));
   --secondary-border: hsl(var(--secondary));
   --muted-border: hsl(var(--muted));
@@ -85,25 +84,25 @@
 }
 
 .dark {
-  --background: 15 20% 8%;
-  --foreground: 36 70% 87%;
-  --card: 15 18% 13%;
-  --card-foreground: 36 70% 87%;
-  --popover: 15 18% 13%;
-  --popover-foreground: 36 70% 87%;
-  --primary: 40 55% 55%;
-  --primary-foreground: 15 20% 8%;
-  --secondary: 20 30% 20%;
-  --secondary-foreground: 36 70% 87%;
-  --muted: 20 30% 20%;
-  --muted-foreground: 35 20% 55%;
-  --accent: 40 55% 55%;
-  --accent-foreground: 15 20% 8%;
+  --background: 36 60% 97%;
+  --foreground: 22 65% 14%;
+  --card: 36 50% 99%;
+  --card-foreground: 22 65% 14%;
+  --popover: 36 50% 99%;
+  --popover-foreground: 22 65% 14%;
+  --primary: 38 72% 40%;
+  --primary-foreground: 36 60% 97%;
+  --secondary: 35 30% 90%;
+  --secondary-foreground: 22 65% 14%;
+  --muted: 35 25% 93%;
+  --muted-foreground: 30 25% 42%;
+  --accent: 38 72% 40%;
+  --accent-foreground: 36 60% 97%;
   --destructive: 0 65% 45%;
-  --destructive-foreground: 36 70% 87%;
-  --border: 35 25% 25%;
-  --input: 35 25% 25%;
-  --ring: 40 55% 55%;
+  --destructive-foreground: 36 60% 97%;
+  --border: 35 28% 83%;
+  --input: 35 28% 83%;
+  --ring: 38 72% 40%;
 }
 
 @layer base {
@@ -122,7 +121,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -137,3 +135,6 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary));
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

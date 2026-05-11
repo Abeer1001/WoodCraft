@@ -21,14 +21,14 @@ const queryClient = new QueryClient();
 const CATEGORIES = ["Wooden Mandir", "Sofa", "Bed", "Dining Table", "Chair", "Almirah", "Bookshelf", "Wooden Decor"];
 
 const PRODUCTS = [
-  { id: 1, name: "Wooden Mandir", desc: "Sacred teak wood temple for home puja", price: 12499, category: "Wooden Mandir", rating: 4.8, icon: Home, gradient: "from-amber-900/40 to-orange-900/60" },
-  { id: 2, name: "Luxury Sofa", desc: "3-seater sheesham wood frame with velvet cushions", price: 45999, category: "Sofa", rating: 4.9, icon: Armchair, gradient: "from-stone-800/60 to-orange-950/60" },
-  { id: 3, name: "King Size Bed", desc: "Solid mango wood with storage drawers", price: 38500, category: "Bed", rating: 4.7, icon: BedDouble, gradient: "from-zinc-900/60 to-stone-800/80" },
-  { id: 4, name: "Dining Table", desc: "6-seater rosewood dining table with chairs", price: 52000, category: "Dining Table", rating: 4.6, icon: Trees, gradient: "from-red-950/40 to-stone-900/60" },
-  { id: 5, name: "Wooden Almirah", desc: "4-door sheesham almirah with mirror", price: 28750, category: "Almirah", rating: 4.5, icon: Container, gradient: "from-neutral-800/60 to-neutral-900/80" },
-  { id: 6, name: "Bookshelf", desc: "5-tier walnut wood open bookshelf", price: 9999, category: "Bookshelf", rating: 4.4, icon: Trees, gradient: "from-orange-950/50 to-stone-900/70" },
-  { id: 7, name: "Wooden Chair", desc: "Handcarved teak accent chair with cushion", price: 7499, category: "Chair", rating: 4.6, icon: Armchair, gradient: "from-stone-800/40 to-stone-900/60" },
-  { id: 8, name: "Luxury Decor Shelf", desc: "Floating walnut display shelf with LED groove", price: 6299, category: "Wooden Decor", rating: 4.8, icon: Container, gradient: "from-zinc-800/50 to-neutral-900/70" },
+  { id: 1, name: "Wooden Mandir", desc: "Sacred teak wood temple for home puja", price: 12499, category: "Wooden Mandir", rating: 4.8, icon: Home, image: "https://images.unsplash.com/photo-1617450365226-9bf28c04e130?w=500&h=360&fit=crop&auto=format" },
+  { id: 2, name: "Luxury Sofa", desc: "3-seater sheesham wood frame with velvet cushions", price: 45999, category: "Sofa", rating: 4.9, icon: Armchair, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=360&fit=crop&auto=format" },
+  { id: 3, name: "King Size Bed", desc: "Solid mango wood with storage drawers", price: 38500, category: "Bed", rating: 4.7, icon: BedDouble, image: "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=500&h=360&fit=crop&auto=format" },
+  { id: 4, name: "Dining Table", desc: "6-seater rosewood dining table with chairs", price: 52000, category: "Dining Table", rating: 4.6, icon: Trees, image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=500&h=360&fit=crop&auto=format" },
+  { id: 5, name: "Wooden Almirah", desc: "4-door sheesham almirah with mirror", price: 28750, category: "Almirah", rating: 4.5, icon: Container, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=360&fit=crop&auto=format" },
+  { id: 6, name: "Bookshelf", desc: "5-tier walnut wood open bookshelf", price: 9999, category: "Bookshelf", rating: 4.4, icon: Trees, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=360&fit=crop&auto=format" },
+  { id: 7, name: "Wooden Chair", desc: "Handcarved teak accent chair with cushion", price: 7499, category: "Chair", rating: 4.6, icon: Armchair, image: "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=500&h=360&fit=crop&auto=format" },
+  { id: 8, name: "Luxury Decor Shelf", desc: "Floating walnut display shelf with LED groove", price: 6299, category: "Wooden Decor", rating: 4.8, icon: Container, image: "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=500&h=360&fit=crop&auto=format" },
 ];
 
 const SLIDES = [
@@ -321,16 +321,20 @@ function WoodKartApp() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {filteredProducts.map((product) => (
-                <Card key={product.id} className="bg-card border-border/50 overflow-hidden group hover:-translate-y-1 transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(201,168,76,0.15)] flex flex-col">
-                  <div className={`h-48 md:h-56 bg-gradient-to-br ${product.gradient} relative flex items-center justify-center overflow-hidden`}>
-                    <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDIiLz4KPC9zdmc+')] mix-blend-overlay"></div>
-                    <product.icon className="w-20 h-20 text-foreground/20 group-hover:scale-110 transition-transform duration-500" />
+                <Card key={product.id} className="bg-card border-border/50 overflow-hidden group hover:-translate-y-1 transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(180,130,60,0.25)] flex flex-col">
+                  <div className="h-48 md:h-56 relative overflow-hidden bg-muted">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
                     <button 
                       onClick={() => toggleWishlist(product.id)}
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-background/40 backdrop-blur flex items-center justify-center hover:bg-background/80 transition-colors z-10"
+                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur flex items-center justify-center hover:bg-white transition-colors z-10 shadow-sm"
                       data-testid={`btn-wishlist-${product.id}`}
                     >
-                      <Heart className={`w-4 h-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-foreground"}`} />
+                      <Heart className={`w-4 h-4 ${wishlist.includes(product.id) ? "fill-red-500 text-red-500" : "text-foreground/60"}`} />
                     </button>
                   </div>
                   <CardContent className="p-5 flex-1 flex flex-col">
@@ -480,8 +484,8 @@ function WoodKartApp() {
             ) : (
               cart.map((item) => (
                 <div key={item.product.id} className="flex gap-4 p-4 rounded-xl bg-card border border-border/50 group">
-                  <div className={`w-20 h-20 rounded-lg bg-gradient-to-br ${item.product.gradient} flex items-center justify-center shrink-0`}>
-                    <item.product.icon className="w-8 h-8 text-foreground/40" />
+                  <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-muted">
+                    <img src={item.product.image} alt={item.product.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 flex flex-col">
                     <div className="flex justify-between items-start">
