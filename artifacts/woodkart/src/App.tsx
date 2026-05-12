@@ -14,6 +14,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Search, ShoppingCart, Heart, User, ChevronLeft, ChevronRight, Menu, Truck, Shield, Star, Headphones, X, Plus, Minus, Home, Trees, Armchair, BedDouble, Container } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
@@ -54,6 +57,11 @@ function WoodKartApp() {
   const [showCartModal, setShowCartModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [customForm, setCustomForm] = useState({
+    name: "", phone: "", email: "", productType: "", dimensions: "", description: "", budget: "",
+  });
+  const [customFormSubmitted, setCustomFormSubmitted] = useState(false);
+  const [customPhotoName, setCustomPhotoName] = useState("");
   
   useEffect(() => {
     localStorage.setItem("woodkart_cart", JSON.stringify(cart));
@@ -405,6 +413,165 @@ function WoodKartApp() {
               <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10" onClick={() => handleToast("100% quality guarantee on all products")}>Our Promise</Button>
               <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10" onClick={() => handleToast("4.8/5 average rating from 12,000+ reviews")}>Customer Reviews</Button>
               <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10" onClick={() => handleToast("Opening our full story page...")}>Learn More</Button>
+            </div>
+          </div>
+        </section>
+
+        {/* REQUEST CUSTOM DESIGN */}
+        <section className="py-20 px-4 bg-[#fdf6ee] relative overflow-hidden" id="custom-design">
+          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{backgroundImage:"repeating-linear-gradient(45deg,#5a3e28 0,#5a3e28 1px,transparent 0,transparent 50%)",backgroundSize:"18px 18px"}}></div>
+          <div className="container mx-auto max-w-5xl relative z-10">
+            <div className="text-center mb-12">
+              <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3 bg-primary/10 px-4 py-1.5 rounded-full">Bespoke Service</span>
+              <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
+                Request a Custom Design
+              </h2>
+              <p className="text-foreground/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                Looking for something specific? Fill out the form below with your requirements and reference photos. We specialize in <strong className="text-primary">CNC and Laser-cut temples</strong> and fully <strong className="text-primary">customized interiors</strong> — crafted exactly the way you envision.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+              {/* LEFT — Highlights */}
+              <div className="lg:col-span-2 space-y-5">
+                {[
+                  { icon: "✦", title: "CNC & Laser-Cut Mandirs", desc: "Precision-cut wooden temples with intricate patterns — fully personalized to your dimensions and deity preferences." },
+                  { icon: "✦", title: "Custom Interior Furniture", desc: "Wardrobes, beds, study units, and more — designed to your exact room specifications." },
+                  { icon: "✦", title: "Premium Wood Selection", desc: "Choose from teak, sheesham, mango, oak, or reclaimed wood. Our team guides you through every option." },
+                  { icon: "✦", title: "End-to-End Service", desc: "Design → approval → build → white-glove delivery & installation, all under one roof." },
+                ].map(item => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45 }}
+                    className="flex gap-4 bg-white/70 border border-primary/10 rounded-2xl p-4 shadow-sm"
+                  >
+                    <span className="text-primary text-xl mt-0.5 flex-shrink-0">{item.icon}</span>
+                    <div>
+                      <p className="font-semibold text-foreground text-sm mb-1">{item.title}</p>
+                      <p className="text-foreground/60 text-xs leading-relaxed">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* RIGHT — Form */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="lg:col-span-3"
+              >
+                {customFormSubmitted ? (
+                  <div className="bg-white border border-primary/20 rounded-3xl p-10 shadow-md text-center">
+                    <div className="w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-5">
+                      <Star className="w-8 h-8 text-primary fill-primary" />
+                    </div>
+                    <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Request Received!</h3>
+                    <p className="text-foreground/70 text-sm leading-relaxed mb-6">Thank you, <strong>{customForm.name}</strong>! Our design team will review your requirements and get back to you within <strong>24 hours</strong> on <strong>{customForm.phone || customForm.email}</strong>.</p>
+                    <Button
+                      variant="outline"
+                      className="border-primary text-primary hover:bg-primary/10"
+                      onClick={() => { setCustomFormSubmitted(false); setCustomForm({ name:"", phone:"", email:"", productType:"", dimensions:"", description:"", budget:"" }); setCustomPhotoName(""); }}
+                    >
+                      Submit Another Request
+                    </Button>
+                  </div>
+                ) : (
+                  <form
+                    className="bg-white border border-primary/15 rounded-3xl p-7 md:p-9 shadow-md space-y-5"
+                    onSubmit={e => {
+                      e.preventDefault();
+                      if (!customForm.name || !customForm.phone || !customForm.description) {
+                        toast({ title: "Please fill all required fields", variant: "destructive" });
+                        return;
+                      }
+                      setCustomFormSubmitted(true);
+                    }}
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="cd-name" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Full Name <span className="text-red-400">*</span></Label>
+                        <Input id="cd-name" placeholder="e.g. Ramesh Sharma" value={customForm.name} onChange={e => setCustomForm(f => ({...f, name: e.target.value}))} className="rounded-xl border-border/60 focus:border-primary" required />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="cd-phone" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Phone Number <span className="text-red-400">*</span></Label>
+                        <Input id="cd-phone" placeholder="+91 98765 43210" type="tel" value={customForm.phone} onChange={e => setCustomForm(f => ({...f, phone: e.target.value}))} className="rounded-xl border-border/60 focus:border-primary" required />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="cd-email" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Email Address</Label>
+                        <Input id="cd-email" placeholder="you@example.com" type="email" value={customForm.email} onChange={e => setCustomForm(f => ({...f, email: e.target.value}))} className="rounded-xl border-border/60 focus:border-primary" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Product Type <span className="text-red-400">*</span></Label>
+                        <Select value={customForm.productType} onValueChange={v => setCustomForm(f => ({...f, productType: v}))}>
+                          <SelectTrigger className="rounded-xl border-border/60 focus:border-primary">
+                            <SelectValue placeholder="Select product..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {["CNC / Laser-cut Mandir", "Custom Almirah / Wardrobe", "Custom Bed Frame", "Dining Table & Chairs", "Pooja Unit", "TV Unit / Entertainment Center", "Study / Office Unit", "Full Room Interior", "Other"].map(opt => (
+                              <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="cd-dims" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Dimensions / Room Size</Label>
+                      <Input id="cd-dims" placeholder='e.g. Mandir: 4ft W × 6ft H, or "10×12 ft room"' value={customForm.dimensions} onChange={e => setCustomForm(f => ({...f, dimensions: e.target.value}))} className="rounded-xl border-border/60 focus:border-primary" />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="cd-desc" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Your Requirements <span className="text-red-400">*</span></Label>
+                      <Textarea
+                        id="cd-desc"
+                        placeholder="Describe your design — wood type preference, style (modern/traditional/Rajasthani), finishes, special carvings, colours, deity names, any reference you have seen online, etc."
+                        rows={4}
+                        value={customForm.description}
+                        onChange={e => setCustomForm(f => ({...f, description: e.target.value}))}
+                        className="rounded-xl border-border/60 focus:border-primary resize-none"
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Approximate Budget</Label>
+                        <Select value={customForm.budget} onValueChange={v => setCustomForm(f => ({...f, budget: v}))}>
+                          <SelectTrigger className="rounded-xl border-border/60 focus:border-primary">
+                            <SelectValue placeholder="Select range..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {["Under ₹10,000", "₹10,000 – ₹25,000", "₹25,000 – ₹50,000", "₹50,000 – ₹1,00,000", "₹1,00,000 – ₹2,50,000", "Above ₹2,50,000"].map(opt => (
+                              <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Reference Photo (optional)</Label>
+                        <label className="flex items-center gap-2 border border-dashed border-primary/40 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-primary/5 transition-colors text-sm text-foreground/60">
+                          <span className="text-primary text-base">⬆</span>
+                          <span className="truncate">{customPhotoName || "Upload photo / sketch"}</span>
+                          <input type="file" accept="image/*,.pdf" className="hidden" onChange={e => setCustomPhotoName(e.target.files?.[0]?.name ?? "")} />
+                        </label>
+                      </div>
+                    </div>
+
+                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-xl text-base shadow-md hover:shadow-lg transition-all">
+                      Submit Custom Design Request
+                    </Button>
+                    <p className="text-xs text-center text-foreground/40">Our team will contact you within 24 hours. No payment required to submit.</p>
+                  </form>
+                )}
+              </motion.div>
             </div>
           </div>
         </section>
