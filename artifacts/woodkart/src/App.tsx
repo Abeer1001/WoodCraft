@@ -18,7 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Search, ShoppingCart, Heart, User, ChevronLeft, ChevronRight, Menu, Truck, Shield, Star, Headphones, X, Plus, Minus, Home, Trees, Armchair, BedDouble, Container } from "lucide-react";
+import { Search, ShoppingCart, Heart, User, ChevronLeft, ChevronRight, Menu, Truck, Shield, Star, Headphones, X, Plus, Minus, Home, Trees, Armchair, BedDouble, Container, CloudUpload } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -418,147 +418,120 @@ function WoodKartApp() {
         </section>
 
         {/* REQUEST CUSTOM DESIGN */}
-        <section className="py-20 px-4 bg-[#fdf6ee] relative overflow-hidden" id="custom-design">
-          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{backgroundImage:"repeating-linear-gradient(45deg,#5a3e28 0,#5a3e28 1px,transparent 0,transparent 50%)",backgroundSize:"18px 18px"}}></div>
-          <div className="container mx-auto max-w-5xl relative z-10">
-            <div className="text-center mb-12">
+        <section className="py-20 px-4 bg-[#f0e8dc]" id="custom-design">
+          <div className="container mx-auto max-w-3xl">
+            <div className="text-center mb-10">
               <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3 bg-primary/10 px-4 py-1.5 rounded-full">Bespoke Service</span>
-              <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight">
                 Request a Custom Design
               </h2>
-              <p className="text-foreground/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                Looking for something specific? Fill out the form below with your requirements and reference photos. We specialize in <strong className="text-primary">CNC and Laser-cut temples</strong> and fully <strong className="text-primary">customized interiors</strong> — crafted exactly the way you envision.
+              <p className="text-foreground/65 text-base max-w-xl mx-auto leading-relaxed">
+                Looking for something specific? Fill out the form below with your requirements and reference photos. We specialize in <strong className="text-foreground/80">CNC and Laser-cut temples</strong> and <strong className="text-foreground/80">customized interiors</strong>.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-              {/* LEFT — Highlights */}
-              <div className="lg:col-span-2 space-y-5">
-                {[
-                  { icon: "✦", title: "CNC & Laser-Cut Mandirs", desc: "Precision-cut wooden temples with intricate patterns — fully personalized to your dimensions and deity preferences." },
-                  { icon: "✦", title: "Custom Interior Furniture", desc: "Wardrobes, beds, study units, and more — designed to your exact room specifications." },
-                  { icon: "✦", title: "Premium Wood Selection", desc: "Choose from teak, sheesham, mango, oak, or reclaimed wood. Our team guides you through every option." },
-                  { icon: "✦", title: "End-to-End Service", desc: "Design → approval → build → white-glove delivery & installation, all under one roof." },
-                ].map(item => (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45 }}
-                    className="flex gap-4 bg-white/70 border border-primary/10 rounded-2xl p-4 shadow-sm"
-                  >
-                    <span className="text-primary text-xl mt-0.5 flex-shrink-0">{item.icon}</span>
-                    <div>
-                      <p className="font-semibold text-foreground text-sm mb-1">{item.title}</p>
-                      <p className="text-foreground/60 text-xs leading-relaxed">{item.desc}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* RIGHT — Form */}
+            {customFormSubmitted ? (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-16"
+              >
+                <div className="w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-5">
+                  <Star className="w-8 h-8 text-primary fill-primary" />
+                </div>
+                <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Request Received!</h3>
+                <p className="text-foreground/65 text-sm leading-relaxed mb-6 max-w-sm mx-auto">
+                  Thank you, <strong>{customForm.name}</strong>! Our design team will reach you within <strong>24 hours</strong> on <strong>{customForm.phone || customForm.email}</strong>.
+                </p>
+                <button
+                  className="text-sm text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
+                  onClick={() => { setCustomFormSubmitted(false); setCustomForm({ name:"", phone:"", email:"", location:"", size:"", material:"" }); setCustomPhotoName(""); }}
+                >
+                  Submit another request
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="lg:col-span-3"
+                transition={{ duration: 0.45 }}
+                className="space-y-5"
+                onSubmit={e => {
+                  e.preventDefault();
+                  if (!customForm.name || !customForm.phone) {
+                    toast({ title: "Please fill in Name and Contact Number", variant: "destructive" });
+                    return;
+                  }
+                  setCustomFormSubmitted(true);
+                }}
               >
-                {customFormSubmitted ? (
-                  <div className="bg-white border border-primary/20 rounded-3xl p-10 shadow-md text-center">
-                    <div className="w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-5">
-                      <Star className="w-8 h-8 text-primary fill-primary" />
-                    </div>
-                    <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Request Received!</h3>
-                    <p className="text-foreground/70 text-sm leading-relaxed mb-6">Thank you, <strong>{customForm.name}</strong>! Our design team will review your requirements and reach you within <strong>24 hours</strong> on <strong>{customForm.phone || customForm.email}</strong>.</p>
-                    <Button
-                      variant="outline"
-                      className="border-primary text-primary hover:bg-primary/10"
-                      onClick={() => { setCustomFormSubmitted(false); setCustomForm({ name:"", phone:"", email:"", location:"", size:"", material:"" }); setCustomPhotoName(""); }}
-                    >
-                      Submit Another Request
-                    </Button>
+                {/* Row 1 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-name" className="text-sm font-medium text-foreground/80">Full Name</Label>
+                    <Input id="cd-name" placeholder="Sunil Jangid" value={customForm.name} onChange={e => setCustomForm(f => ({...f, name: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" required />
                   </div>
-                ) : (
-                  <form
-                    className="bg-white border border-primary/15 rounded-3xl p-7 md:p-9 shadow-md space-y-5"
-                    onSubmit={e => {
-                      e.preventDefault();
-                      if (!customForm.name || !customForm.phone) {
-                        toast({ title: "Please fill in Name and Contact Number", variant: "destructive" });
-                        return;
-                      }
-                      setCustomFormSubmitted(true);
-                    }}
-                  >
-                    {/* Row 1 — Name + Phone */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-name" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Full Name <span className="text-red-400">*</span></Label>
-                        <Input id="cd-name" placeholder="Sunil Jangid" value={customForm.name} onChange={e => setCustomForm(f => ({...f, name: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" required />
-                      </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-phone" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Contact Number <span className="text-red-400">*</span></Label>
-                        <Input id="cd-phone" placeholder="+91 XXXXX XXXXX" type="tel" value={customForm.phone} onChange={e => setCustomForm(f => ({...f, phone: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" required />
-                      </div>
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-phone" className="text-sm font-medium text-foreground/80">Contact Number</Label>
+                    <Input id="cd-phone" placeholder="+91 XXXXX XXXXX" type="tel" value={customForm.phone} onChange={e => setCustomForm(f => ({...f, phone: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" required />
+                  </div>
+                </div>
 
-                    {/* Row 2 — Email + Location */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-email" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Email Address</Label>
-                        <Input id="cd-email" placeholder="hello@example.com" type="email" value={customForm.email} onChange={e => setCustomForm(f => ({...f, email: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" />
-                      </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-location" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Location</Label>
-                        <Input id="cd-location" placeholder="City, State" value={customForm.location} onChange={e => setCustomForm(f => ({...f, location: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" />
-                      </div>
-                    </div>
+                {/* Row 2 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-email" className="text-sm font-medium text-foreground/80">Email Address</Label>
+                    <Input id="cd-email" placeholder="hello@example.com" type="email" value={customForm.email} onChange={e => setCustomForm(f => ({...f, email: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-location" className="text-sm font-medium text-foreground/80">Location</Label>
+                    <Input id="cd-location" placeholder="City, State" value={customForm.location} onChange={e => setCustomForm(f => ({...f, location: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" />
+                  </div>
+                </div>
 
-                    {/* Row 3 — Size + Material */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-size" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Desired Size</Label>
-                        <Input id="cd-size" placeholder="e.g. 4x4 feet" value={customForm.size} onChange={e => setCustomForm(f => ({...f, size: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" />
-                      </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="cd-material" className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Material / Finish</Label>
-                        <Input id="cd-material" placeholder="e.g. Teak Wood / Corian" value={customForm.material} onChange={e => setCustomForm(f => ({...f, material: e.target.value}))} className="rounded-xl border-border/60 focus-visible:ring-primary/40" />
-                      </div>
-                    </div>
+                {/* Row 3 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-size" className="text-sm font-medium text-foreground/80">Desired Size</Label>
+                    <Input id="cd-size" placeholder="e.g. 4x4 feet" value={customForm.size} onChange={e => setCustomForm(f => ({...f, size: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cd-material" className="text-sm font-medium text-foreground/80">Material / Finish</Label>
+                    <Input id="cd-material" placeholder="e.g. Teak Wood / Corian" value={customForm.material} onChange={e => setCustomForm(f => ({...f, material: e.target.value}))} className="bg-white/80 border-stone-200 rounded-lg h-11 placeholder:text-stone-400 focus-visible:ring-primary/30" />
+                  </div>
+                </div>
 
-                    {/* Upload Reference Photo */}
-                    <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-foreground/70 uppercase tracking-wide">Upload Reference Photo</Label>
-                      <label className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-2xl px-6 py-7 cursor-pointer transition-colors ${customPhotoName ? "border-primary/60 bg-primary/5" : "border-border/50 bg-card/40 hover:border-primary/40 hover:bg-primary/5"}`}>
-                        {customPhotoName ? (
-                          <>
-                            <span className="text-3xl">🖼️</span>
-                            <span className="text-sm font-medium text-primary truncate max-w-xs">{customPhotoName}</span>
-                            <span className="text-xs text-foreground/40">Click to change</span>
-                          </>
-                        ) : (
-                          <>
-                            <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center mb-1">
-                              <span className="text-primary text-xl">↑</span>
-                            </div>
-                            <span className="text-sm font-medium text-foreground/70">Click to upload an image</span>
-                            <span className="text-xs text-foreground/40">PNG, JPG, up to 5MB</span>
-                          </>
-                        )}
-                        <input type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={e => setCustomPhotoName(e.target.files?.[0]?.name ?? "")} />
-                      </label>
-                    </div>
+                {/* Upload */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium text-foreground/80">Upload Reference Photo</Label>
+                  <label className={`flex flex-col items-center justify-center gap-1.5 border border-dashed rounded-lg px-6 py-8 cursor-pointer transition-colors ${customPhotoName ? "border-primary/50 bg-primary/5" : "border-stone-300 bg-white/50 hover:border-primary/40 hover:bg-white/70"}`}>
+                    {customPhotoName ? (
+                      <>
+                        <CloudUpload className="w-8 h-8 text-primary mb-1" />
+                        <span className="text-sm font-medium text-primary truncate max-w-xs">{customPhotoName}</span>
+                        <span className="text-xs text-stone-400">Click to change</span>
+                      </>
+                    ) : (
+                      <>
+                        <CloudUpload className="w-9 h-9 text-stone-500 mb-1" />
+                        <span className="text-sm text-stone-600 font-medium">Click to upload an image</span>
+                        <span className="text-xs text-stone-400">PNG, JPG, up to 5MB</span>
+                      </>
+                    )}
+                    <input type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={e => setCustomPhotoName(e.target.files?.[0]?.name ?? "")} />
+                  </label>
+                </div>
 
-                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3.5 rounded-xl text-base shadow-md hover:shadow-lg transition-all mt-1">
-                      Submit Custom Request
-                    </Button>
-                    <p className="text-xs text-center text-foreground/40">Our team will contact you within 24 hours. No payment required.</p>
-                  </form>
-                )}
-              </motion.div>
-            </div>
+                {/* Submit */}
+                <button
+                  type="submit"
+                  className="w-full bg-[#7B1C1C] hover:bg-[#661818] text-white font-semibold py-3.5 rounded-lg text-sm tracking-widest uppercase transition-colors shadow-sm"
+                >
+                  Submit Custom Request
+                </button>
+              </motion.form>
+            )}
           </div>
         </section>
       </main>
